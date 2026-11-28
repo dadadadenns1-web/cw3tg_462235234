@@ -61,7 +61,7 @@ public class TelegramBotUpdatesListener implements UpdatesListener {
                 String username = update.message().chat().username();
 
                 String writtenTime = matcherForNotificationTaskCreation.group(1);
-                LocalDateTime time = LocalDateTime.parse(writtenTime, DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"));//Учитывается что в сообщениях дается время по МСК UTC +3
+                LocalDateTime time = LocalDateTime.parse(writtenTime, DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"));
 
                 String writtenText = matcherForNotificationTaskCreation.group(3);
 
@@ -78,5 +78,4 @@ public class TelegramBotUpdatesListener implements UpdatesListener {
         });
         return UpdatesListener.CONFIRMED_UPDATES_ALL;
     }
-
 }
