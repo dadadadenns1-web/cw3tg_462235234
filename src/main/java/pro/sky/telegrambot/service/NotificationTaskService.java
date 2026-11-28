@@ -29,19 +29,17 @@ public class NotificationTaskService {
         this.telegramBot = telegramBot;
     }
 
-    public NotificationTask save(NotificationTask notificationTask){
-        return notificationTaskRepository.save(notificationTask);
+    public void save(NotificationTask notificationTask) {
+        notificationTaskRepository.save(notificationTask);
     }
 
     @Scheduled(cron = "0 * * * * *") //Каждая минута в 00 секунд
-    public void waitForNotifications(){
+    public void waitForNotifications() {
         LocalDateTime currentTime = LocalDateTime.now();
         Collection<NotificationInterface> currentNotifications = notificationTaskRepository.getNotificationTasksMinutePrecision(currentTime);
-        if(currentNotifications.isEmpty()){
-            return;
-        }else {
-            for(NotificationInterface currentNotification: currentNotifications){
-                SendMessage request = new SendMessage(currentNotification.getChatId(), "УВЕДОМЛЕНИЕ: "+currentNotification.getText());
+        if (!currentNotifications.isEmpty()) {
+            for (NotificationInterface currentNotification : currentNotifications) {
+                SendMessage request = new SendMessage(currentNotification.getChatId(), "УВЕДОМЛЕНИЕ: " + currentNotification.getText());
                 telegramBot.execute(request);
 
                 notificationTaskRepository.deleteById(currentNotification.getId());
@@ -52,12 +50,12 @@ public class NotificationTaskService {
     }
 
 
-    public String viewActive (long chatId){
+    public String viewActive(long chatId) {
         Collection<NotificationInterface> notifications = notificationTaskRepository.getNotificationsByChatId(chatId);
         return NotificationInterface.printNotificationList(notifications);
     }
 
-    public String viewExpired (long chatId){
+    public String viewExpired(long chatId) {
         Collection<NotificationInterface> notifications = expiredNotificationsRepository.getNotificationsByChatId(chatId);
         return NotificationInterface.printNotificationList(notifications);
     }
@@ -66,7 +64,7 @@ public class NotificationTaskService {
         expiredNotificationsRepository.removeExpiredNotificationsByChatId(chatId);
     }
 
-    public void removeActiveByChatIdAndIdList(long chatId, List<Long> idList){
-            notificationTaskRepository.deleteByIdListAndChatId(chatId, idList);
+    public void removeActiveByChatIdAndIdList(long chatId, List<Long> idList) {
+        notificationTaskRepository.deleteByIdListAndChatId(chatId, idList);
     }
 }

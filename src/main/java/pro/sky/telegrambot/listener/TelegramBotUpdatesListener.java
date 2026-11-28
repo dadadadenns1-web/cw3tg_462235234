@@ -44,20 +44,20 @@ public class TelegramBotUpdatesListener implements UpdatesListener {
             long chatId = update.message().chat().id();
 
             // Process your updates here
-            if(("/start").equals(text)){
+            if (("/start").equals(text)) {
                 SendMessage request = new SendMessage(chatId, "Бот работает");
                 telegramBot.execute(request);
-            }else if(("/allActive").equals(text)){
+            } else if (("/allActive").equals(text)) {
                 telegramBot.execute(new SendMessage(chatId, notificationTaskService.viewActive(chatId)));
-            }else if(("/allExpired").equals(text)){
+            } else if (("/allExpired").equals(text)) {
                 telegramBot.execute(new SendMessage(chatId, notificationTaskService.viewExpired(chatId)));
-            }else if(("/clearAllExpired").equals(text)){
+            } else if (("/clearAllExpired").equals(text)) {
                 notificationTaskService.removeAllExpiredByChatId(chatId);
                 telegramBot.execute(new SendMessage(chatId, "Все устаревшие уведомления удалены"));
             }
 
             Matcher matcherForNotificationTaskCreation = patternNotificationTaskCreation.matcher(text);
-            if(matcherForNotificationTaskCreation.matches()){
+            if (matcherForNotificationTaskCreation.matches()) {
                 String username = update.message().chat().username();
 
                 String writtenTime = matcherForNotificationTaskCreation.group(1);
@@ -70,7 +70,7 @@ public class TelegramBotUpdatesListener implements UpdatesListener {
             }
 
             Matcher matcherForNotificationTaskDeletion = patternNotificationTaskDeletion.matcher(text);
-            if(matcherForNotificationTaskDeletion.matches()){
+            if (matcherForNotificationTaskDeletion.matches()) {
                 String writtenNumbers = matcherForNotificationTaskDeletion.group(1);
                 List<Long> numbers = Arrays.stream(writtenNumbers.trim().split("\\s+")).map(Long::parseLong).toList();
                 notificationTaskService.removeActiveByChatIdAndIdList(chatId, numbers);

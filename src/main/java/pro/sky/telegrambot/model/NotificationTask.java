@@ -1,6 +1,7 @@
 package pro.sky.telegrambot.model;
 
 import jakarta.persistence.*;
+
 import java.time.LocalDateTime;
 
 @Entity
@@ -19,16 +20,16 @@ public class NotificationTask implements NotificationInterface {
     @Column(name = "send_time")
     private LocalDateTime sendTime;
 
-    public NotificationTask(long chatId, String authorUsername, String text, LocalDateTime sendTime){
+    public NotificationTask(long chatId, String authorUsername, String text, LocalDateTime sendTime) {
         this.chatId = chatId;
         this.authorUsername = authorUsername;
         this.text = text;
         this.sendTime = sendTime;
     }
 
-    public NotificationTask(){
+    public NotificationTask() {
 
-    }; //Требования для @Entity
+    }
 
 
     public long getChatId() {
@@ -43,7 +44,7 @@ public class NotificationTask implements NotificationInterface {
         return id;
     }
 
-    public String getAuthorUsername(){
+    public String getAuthorUsername() {
         return authorUsername;
     }
 

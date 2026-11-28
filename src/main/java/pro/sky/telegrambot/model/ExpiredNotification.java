@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "expired_notifications")
-public class ExpiredNotification implements NotificationInterface{
+public class ExpiredNotification implements NotificationInterface {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(nullable = false)
@@ -28,13 +28,14 @@ public class ExpiredNotification implements NotificationInterface{
         this.chatId = notificationTask.getChatId();
     }
 
-    ExpiredNotification(){}
+    ExpiredNotification() {
+    }
 
     public long getId() {
         return id;
     }
 
-    public String getText(){
+    public String getText() {
         return text;
     }
 
@@ -42,11 +43,11 @@ public class ExpiredNotification implements NotificationInterface{
         return authorUsername;
     }
 
-    public LocalDateTime getSendTime(){
+    public LocalDateTime getSendTime() {
         return sendTime;
     }
 
-    public long getChatId(){
+    public long getChatId() {
         return chatId;
-    };
+    }
 }
